@@ -3,84 +3,135 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Abhinav Nautiyal — AI engineer building voice, language and agentic systems.">
-  <title>Abhinav Nautiyal — AI Engineer & Builder</title>
+  <meta name="theme-color" content="#101113">
+  <meta name="description" content="Abhinav Nautiyal — Applied AI Engineer building voice AI, multilingual NLP, GenAI and agentic systems.">
+  <title>Abhinav Nautiyal — Applied AI Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="wordmark" href="#top" aria-label="Abhinav Nautiyal home">AN<span>.</span></a>
-    <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav id="site-nav" class="site-nav" aria-label="Main navigation">
-      <a href="#about">About</a><a href="#work">Selected work</a><a href="#experience">Experience</a><a href="#thinking">How I think</a><a href="#contact">Contact</a>
-      <a class="resume-link" href="Abhinav_Nautiyal_Generative_AI_Engineer_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+  <div class="site-shell">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#home">AN<span>.</span></a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+      <div class="nav-links" id="nav-links">
+        <a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+      </div>
+      <a class="nav-cta" href="https://drive.google.com/uc?export=download&id=1tMTNf8qWRBH6WTERCxUUr3rXDreBToZy" target="_blank" rel="noreferrer">Resume <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
     </nav>
-  </header>
 
-  <main id="top">
-    <section class="hero wrap">
-      <div class="hero-copy">
-        <p class="eyebrow">AI ENGINEER · PHYSICS GRADUATE · BUILDER</p>
-        <h1>Curiosity is where<br><em>everything begins.</em></h1>
-        <p class="hero-intro">I like understanding how things work — then building what becomes possible when those ideas meet engineering.</p>
-        <div class="hero-actions"><a class="text-link" href="#work">Explore selected work <span>↘</span></a><a class="text-link muted-link" href="mailto:abhinavnautiyal96@gmail.com">Get in touch <span>↗</span></a></div>
-        <div class="hero-meta"><span>BASED IN INDIA</span><span>WORKING ACROSS AI, LANGUAGE & SOFTWARE</span></div>
-      </div>
-      <figure class="portrait"><img src="Abhinav Image.jpg" alt="Portrait of Abhinav Nautiyal"><figcaption>Abhinav Nautiyal <span>— independent-minded engineer</span></figcaption></figure>
-    </section>
-
-    <section class="section wrap" id="about">
-      <div class="section-kicker">01 / ABOUT</div>
-      <div class="section-content about-grid">
-        <h2>From first principles<br>to useful systems.</h2>
-        <div class="prose"><p>My foundation is in Physics, where I learned to look beyond the surface of a problem: identify the underlying principles, test assumptions, and make sense of complex systems.</p><p>Today, I bring that mindset to software and applied AI. My work spans machine learning, language technologies, generative AI, voice interfaces and the engineering that makes these systems usable.</p><p>I’m most interested in the space between a promising idea and a dependable product — where careful experimentation meets thoughtful implementation.</p></div>
-      </div>
-    </section>
-
-    <section class="section wrap" id="work">
-      <div class="section-kicker">02 / SELECTED WORK</div>
-      <div class="section-heading"><h2>Questions turned<br>into working systems.</h2><p>A selection of projects exploring how AI can understand, reason and communicate.</p></div>
-      <article class="project featured">
-        <div class="project-index">01 — VOICE AI</div><div class="project-main"><div><h3>AURA <span class="project-subtitle">Multilingual voice playground</span></h3><p>What would a voice interface feel like if it could listen, reason and respond naturally across languages? A browser-based voice AI experience connecting speech recognition, language-aware processing, LLM responses and speech synthesis.</p><div class="tags"><span>Python</span><span>Pipecat</span><span>Sarvam</span><span>FastAPI</span><span>AWS</span></div><div class="project-links"><a href="https://sarvam-voice-agent.pages.dev/" target="_blank" rel="noopener">Open live project ↗</a><a href="https://github.com/abhinavnautiyalDS/sarvam-voice-agent" target="_blank" rel="noopener">Source code ↗</a></div></div><div class="project-note">SPEECH → UNDERSTANDING → RESPONSE</div></div>
-      </article>
-      <article class="project">
-        <div class="project-index">02 — LANGUAGE INTELLIGENCE</div><div class="project-main"><div><h3>Real-time Language Switching</h3><p>A language-identification layer designed to help voice agents recognise the language or script of each user turn and respond without waiting for a later turn. Explores multilingual text, native and Roman scripts, and code-switching.</p><div class="tags"><span>NLP</span><span>Transformers</span><span>Indic languages</span><span>Python</span></div><div class="project-links"><a href="https://real-time-language-switching-for-voice-agents.pages.dev/" target="_blank" rel="noopener">Open live project ↗</a><a href="https://github.com/abhinavnautiyalDS/Real-Time-Language-Switching-for-Voice-Agents" target="_blank" rel="noopener">Source code ↗</a></div></div><div class="project-note">LANGUAGE AS A LIVE SIGNAL</div></div>
-      </article>
-      <article class="project">
-        <div class="project-index">03 — AGENTIC AI</div><div class="project-main"><div><h3>MyGenius AI <span class="project-subtitle">AgenticDesk</span></h3><p>A multi-agent GenAI workspace exploring how specialised AI workflows can be brought together through routing, retrieval and modular capabilities.</p><div class="tags"><span>LangGraph</span><span>RAG</span><span>LLMs</span><span>Python</span></div><div class="project-links"><a href="https://224b9065.agenticdesk.pages.dev/" target="_blank" rel="noopener">Open live project ↗</a><a href="https://github.com/abhinavnautiyalDS/mygenius-ai" target="_blank" rel="noopener">Source code ↗</a></div></div><div class="project-note">SPECIALISED AGENTS, ONE WORKSPACE</div></div>
-      </article>
-      <div class="more-work"><span>FURTHER EXPLORATIONS</span><p>Machine learning · Sales forecasting · RAG applications · Computer vision · Data analytics</p><a href="https://github.com/abhinavnautiyalDS" target="_blank" rel="noopener">Browse all repositories ↗</a></div>
-    </section>
-
-    <section class="section wrap" id="experience">
-      <div class="section-kicker">03 / EXPERIENCE</div>
-      <div class="section-content"><h2>Learning by building<br>and working with others.</h2>
-        <div class="timeline">
-          <article class="timeline-item"><div class="timeline-date">CURRENT</div><div><h3>Software Developer · IntrLume</h3><p>Working on conversational AI and software workflows, with a focus on voice experiences, agent behaviour, integrations, testing and improving responsiveness. Represented the team and demonstrated its product at the IMC Summit.</p><div class="tags"><span>Voice AI</span><span>Python</span><span>FastAPI</span><span>Pipecat</span><span>AWS</span></div></div></article>
-          <article class="timeline-item"><div class="timeline-date">2025 — 2026</div><div><h3>Data Analyst Intern · Centron Technical Services</h3><p>Worked with data analysis and practical problem-solving across business data workflows.</p></div></article>
-          <article class="timeline-item"><div class="timeline-date">2023 — 2026</div><div><h3>AI/ML Engineer Trainee · AlmaBetter</h3><p>Developed applied machine learning and data science projects, working across model building, analysis and AI application workflows.</p></div></article>
-          <article class="timeline-item"><div class="timeline-date">FEB — MAR 2025</div><div><h3>Teaching Assistant, Data Science · AlmaBetter</h3><p>Supported learners in understanding data science and machine learning concepts, and communicating technical ideas clearly.</p></div></article>
+    <main>
+      <section class="hero section-wrap" id="home">
+        <div class="hero-copy reveal">
+          <div class="eyebrow"><span class="availability-dot"></span> OPEN TO THE RIGHT OPPORTUNITY</div>
+          <p class="hero-kicker">HELLO, I'M ABHINAV</p>
+          <h1>Building intelligent<br><span>systems that work.</span></h1>
+          <p class="hero-summary">Applied AI Engineer working across Voice AI, multilingual NLP, GenAI and agentic systems — from model experimentation to deployed applications.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#work">Explore my work <i class="fa-solid fa-arrow-down"></i></a>
+            <a class="button button-quiet" href="mailto:abhinavnautiyal96@gmail.com">Get in touch <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+          <div class="social-row">
+            <a href="https://github.com/abhinavnautiyalDS" target="_blank" rel="noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
+            <a href="https://www.linkedin.com/in/abhinavnautiyalds/" target="_blank" rel="noreferrer"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+            <a href="https://medium.com/@abhinavnautiyal96" target="_blank" rel="noreferrer"><i class="fa-brands fa-medium"></i> Writing</a>
+          </div>
         </div>
-      </div>
-    </section>
+        <div class="hero-aside reveal">
+          <div class="portrait-frame"><img src="Abhinav%20Image.jpg" alt="Portrait of Abhinav Nautiyal"></div>
+          <div class="hero-note"><span class="note-index">01 / FOCUS</span><strong>Applied AI &amp; Engineering</strong><span>Research-minded. Product-focused.</span></div>
+          <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+        </div>
+        <div class="hero-bottom"><span>BASED IN INDIA</span><span>SCROLL TO EXPLORE <i class="fa-solid fa-arrow-down"></i></span></div>
+      </section>
 
-    <section class="section wrap" id="thinking">
-      <div class="section-kicker">04 / HOW I THINK</div>
-      <div class="section-content"><h2>Good engineering<br>starts with good questions.</h2>
-        <div class="principles"><article><span>01</span><h3>Start with first principles</h3><p>Understand the problem beneath the symptoms before reaching for a tool.</p></article><article><span>02</span><h3>Experiment with intent</h3><p>Build hypotheses, test them against reality, and learn from what does not work.</p></article><article><span>03</span><h3>Design for the whole system</h3><p>A model is only one part of a useful product. Data, interfaces, latency and reliability matter too.</p></article><article><span>04</span><h3>Stay curious</h3><p>Keep exploring ideas across disciplines. Unexpected connections often lead to better solutions.</p></article></div>
-      </div>
-    </section>
+      <section class="section-wrap intro-section" id="about">
+        <div class="section-heading reveal"><span class="section-index">01 — ABOUT</span><h2>Curious by nature.<br><span>Engineer by practice.</span></h2></div>
+        <div class="intro-copy reveal">
+          <p class="lead">I turn complex AI ideas into practical software — with a focus on systems that are useful, responsive and reliable.</p>
+          <p>My work spans machine learning, language technologies, retrieval-augmented generation and real-time voice experiences. I enjoy working across the full lifecycle: understanding the problem, building the pipeline, evaluating the model and shipping the application.</p>
+          <a class="text-link" href="https://github.com/abhinavnautiyalDS" target="_blank" rel="noreferrer">More on GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </section>
 
-    <section class="section wrap" id="background">
-      <div class="section-kicker">05 / BACKGROUND</div><div class="section-content background-grid"><div><h2>Education</h2><div class="education-item"><h3>B.Sc. Physics</h3><p>Rajdhani College · University of Delhi</p></div><div class="education-item"><h3>Full Stack Data Science</h3><p>AlmaBetter</p></div></div><div><h2>Areas of practice</h2><div class="skill-list"><p><b>AI & ML</b><span>Machine learning, deep learning, NLP, LLMs, RAG</span></p><p><b>Engineering</b><span>Python, FastAPI, APIs, backend development</span></p><p><b>Agent systems</b><span>LangChain, LangGraph, tool use, orchestration</span></p><p><b>Data & infrastructure</b><span>SQL, Pandas, FAISS, Chroma, MLflow, AWS</span></p></div></div></div>
-    </section>
-  </main>
+      <section class="section-wrap experience-section" id="experience">
+        <div class="section-topline reveal"><div><span class="section-index">02 — EXPERIENCE</span><h2>Where I've been building.</h2></div><p>Experience across applied AI, software development and data science.</p></div>
+        <div class="experience-list">
+          <article class="experience-item reveal">
+            <div class="experience-date">CURRENT</div><div class="experience-main"><div class="experience-title"><h3>Voice AI Engineer / Software Developer</h3><span class="experience-type">Industry</span></div><p class="company-name">IntrLume</p><p>Building conversational AI experiences, multilingual voice workflows and supporting backend systems. Work includes speech pipelines, language detection, knowledge retrieval and deployment on cloud infrastructure.</p><div class="tag-row"><span>Voice AI</span><span>Pipecat</span><span>LLMs</span><span>FastAPI</span><span>AWS</span></div></div>
+          </article>
+          <article class="experience-item reveal">
+            <div class="experience-date">JUN 2025 — JUN 2026</div><div class="experience-main"><div class="experience-title"><h3>Data Analyst Intern</h3><span class="experience-type">Internship</span></div><p class="company-name">Centron Technical Services Pvt. Ltd.</p><p>Worked on operational data analysis, reporting automation, KPI dashboards, data cleaning and validation using SQL, Excel, Power BI and Python.</p><div class="tag-row"><span>SQL</span><span>Python</span><span>Excel</span><span>Power BI</span></div></div>
+          </article>
+          <article class="experience-item reveal">
+            <div class="experience-date">AUG 2023 — JAN 2026</div><div class="experience-main"><div class="experience-title"><h3>AI/ML Engineer Trainee</h3><span class="experience-type">Training</span></div><p class="company-name">AlmaBetter</p><p>Built applied machine learning and GenAI projects across classification, recommendation systems, computer vision, NLP and analytics.</p><div class="tag-row"><span>Machine Learning</span><span>Deep Learning</span><span>GenAI</span><span>MLOps</span></div></div>
+          </article>
+          <article class="experience-item reveal">
+            <div class="experience-date">FEB 2025 — MAR 2025</div><div class="experience-main"><div class="experience-title"><h3>Teaching Assistant — Data Science</h3><span class="experience-type">Teaching</span></div><p class="company-name">AlmaBetter</p><p>Helped learners understand machine learning concepts, model workflows and analytical problem-solving.</p></div>
+          </article>
+        </div>
+      </section>
 
-  <footer class="footer wrap" id="contact"><div class="section-kicker">06 / CONTACT</div><p class="footer-eyebrow">HAVE A QUESTION, IDEA OR INTERESTING PROBLEM?</p><h2>Let's make something<br><em>meaningful.</em></h2><a class="email-link" href="mailto:abhinavnautiyal96@gmail.com">abhinavnautiyal96@gmail.com ↗</a><div class="footer-bottom"><span>© <span id="year"></span> Abhinav Nautiyal</span><div><a href="https://github.com/abhinavnautiyalDS" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/abhinavnautiyalds/" target="_blank" rel="noopener">LinkedIn</a><a href="https://medium.com/@abhinavnautiyal96" target="_blank" rel="noopener">Medium</a></div><span>BUILT WITH CURIOSITY.</span></div></footer>
+      <section class="work-section" id="work">
+        <div class="section-wrap">
+          <div class="section-topline reveal"><div><span class="section-index">03 — SELECTED WORK</span><h2>Things I've brought to life.</h2></div><p>A few deeper engineering projects, followed by a broader collection of experiments and applications.</p></div>
+          <div class="featured-grid">
+            <article class="featured-card featured-aura reveal">
+              <div class="feature-art art-aura"><div class="sound-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="art-caption">REAL-TIME CONVERSATION</span></div>
+              <div class="featured-content"><div class="project-meta"><span>01 / VOICE AI</span><span>FLAGSHIP</span></div><h3>AURA <span>— Multilingual Voice AI</span></h3><p>A real-time conversational voice system combining speech recognition, multilingual reasoning, text-to-speech and knowledge retrieval, deployed on AWS.</p><div class="tag-row"><span>Pipecat</span><span>Sarvam</span><span>FastAPI</span><span>FAISS</span><span>AWS</span></div><div class="featured-links"><a class="text-link" href="https://github.com/abhinavnautiyalDS/sarvam-voice-agent" target="_blank" rel="noreferrer">Repository <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a class="text-link" href="https://sarvam-voice-agent.pages.dev/" target="_blank" rel="noreferrer">Live demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></div>
+            </article>
+            <article class="featured-card reveal">
+              <div class="feature-art art-bhasha"><span class="script-dev">अ</span><span class="script-latin">Aa</span><span class="script-label">LANGUAGE · SCRIPT · CONTEXT</span></div>
+              <div class="featured-content"><div class="project-meta"><span>02 / MULTILINGUAL NLP</span><span>MODEL ENGINEERING</span></div><h3>Multilingual Script Classifier</h3><p>A low-latency language and script detection pipeline for Hindi-English code-switching in voice conversations, with MuRIL fine-tuning and model distillation.</p><div class="tag-row"><span>MuRIL</span><span>Transformers</span><span>NLP</span><span>Distillation</span></div><span class="project-note">Research &amp; implementation overview</span></div>
+            </article>
+            <article class="featured-card reveal">
+              <div class="feature-art art-career"><div class="node-map"><span>AI</span><i></i><i></i><i></i><b></b></div><span class="art-caption">MULTI-AGENT WORKFLOWS</span></div>
+              <div class="featured-content"><div class="project-meta"><span>03 / AGENTIC AI</span><span>PRODUCT ENGINEERING</span></div><h3>CareerPilot <span>— AgenticDesk</span></h3><p>A career intelligence platform built around specialized AI workflows, local reasoning, semantic retrieval and a full-stack application.</p><div class="tag-row"><span>Dhir 2B</span><span>Granite Embeddings</span><span>FAISS</span><span>FastAPI</span><span>React</span></div><span class="project-note">Product build in progress</span></div>
+            </article>
+          </div>
+
+          <div class="all-work-heading reveal"><div><span class="section-index">THE FULL COLLECTION</span><h3>More projects &amp; experiments.</h3></div><span class="work-count">09 PROJECTS</span></div>
+          <div class="project-toolbar reveal">
+            <div class="filter-list" role="group" aria-label="Filter projects">
+              <button class="filter-button active" data-filter="all">All</button><button class="filter-button" data-filter="genai">GenAI</button><button class="filter-button" data-filter="ml">Machine Learning</button><button class="filter-button" data-filter="nlp">NLP</button><button class="filter-button" data-filter="analytics">Analytics</button>
+            </div>
+            <span class="filter-count" id="filter-count">09 projects</span>
+          </div>
+          <div class="project-grid" id="project-grid">
+            <article class="project-card reveal" data-category="genai"><a class="project-image" href="https://github.com/abhinavnautiyalDS/mygenius-ai" target="_blank" rel="noreferrer"><img src="coverimage1.png" alt="MyGenius AI project visual"><span class="image-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></a><div class="project-card-body"><div class="project-meta"><span>GENAI / AGENTIC</span><span>01</span></div><h4>MyGenius AI</h4><p>Router-driven multi-agent platform for finance, documents, SQL and conversational intelligence.</p><div class="tag-row"><span>LangGraph</span><span>RAG</span><span>FAISS</span></div><a class="text-link" href="https://github.com/abhinavnautiyalDS/mygenius-ai" target="_blank" rel="noreferrer">View project <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></article>
+            <article class="project-card reveal" data-category="genai"><a class="project-image" href="https://github.com/abhinavnautiyalDS/Finwise-GenAI-Assistant/tree/main/finwise-genai-capstone" target="_blank" rel="noreferrer"><img src="genai.png" alt="FinWise GenAI project visual"><span class="image-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></a><div class="project-card-body"><div class="project-meta"><span>GENAI / RAG</span><span>02</span></div><h4>FinWise GenAI Assistant</h4><p>Financial assistant combining retrieval, document understanding and SQL-based insights.</p><div class="tag-row"><span>LangChain</span><span>RAG</span><span>Chroma</span></div><a class="text-link" href="https://github.com/abhinavnautiyalDS/Finwise-GenAI-Assistant/tree/main/finwise-genai-capstone" target="_blank" rel="noreferrer">View project <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></article>
+            <article class="project-card reveal" data-category="ml"><a class="project-image" href="https://github.com/abhinavnautiyalDS/Emotion-Narrator-AI-that-gives-feelings-a-voice" target="_blank" rel="noreferrer"><img src="emotion.png" alt="Emotion Narrator AI project visual"><span class="image-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></a><div class="project-card-body"><div class="project-meta"><span>DEEP LEARNING</span><span>03</span></div><h4>Emotion Narrator AI</h4><p>Multimodal application that recognizes facial emotion and generates contextual stories with voice output.</p><div class="tag-row"><span>TensorFlow</span><span>EfficientNet</span><span>GPT-2</span><span>TTS</span></div><a class="text-link" href="https://github.com/abhinavnautiyalDS/Emotion-Narrator-AI-that-gives-feelings-a-voice" target="_blank" rel="noreferrer">View project <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></article>
+            <article class="project-card reveal" data-category="ml"><a class="project-image" href="https://github.com/abhinavnautiyalDS/walmart-sales-forecasting-mlops" target="_blank" rel="noreferrer"><img src="walmart.png" alt="Walmart sales forecasting project visual"><span class="image-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></a><div class="project-card-body"><div class="project-meta"><span>ML / MLOPS</span><span>04</span></div><h4>Walmart Sales Forecasting</h4><p>End-to-end forecasting workflow with experiment tracking, containerization and model serving.</p><div class="tag-row"><span>Random Forest</span><span>MLflow</span><span>Docker</span></div><a class="text-link" href="https://github.com/abhinavnautiyalDS/walmart-sales-forecasting-mlops" target="_blank" rel="noreferrer">View project <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></article>
+            <article class="project-card reveal" data-category="ml"><a class="project-image" href="https://github.com/abhinavnautiyalDS/Health-Insurance-cross-Prediction" target="_blank" rel="noreferrer"><img src="vehical.png" alt="Insurance cross-sell prediction project visual"><span class="image-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></a><div class="project-card-body"><div class="project-meta"><span>CLASSIFICATION</span><span>05</span></div><h4>Insurance Cross-Sell Prediction</h4><p>Predictive modelling workflow to identify customers likely to purchase vehicle insurance.</p><div class="tag-row"><span>Scikit-learn</span><span>Classification</span><span>EDA</span></div><a class="text-link" href="https://github.com/abhinavnautiyalDS/Health-Insurance-cross-Prediction" target="_blank" rel="noreferrer">View project <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></article>
+            <article class="project-card reveal" data-category="nlp"><a class="project-image" href="https://github.com/abhinavnautiyalDS/Smart-Job-Recommendation-System-using-LangChain-Gemini" target="_blank" rel="noreferrer"><img src="job.png" alt="Smart job recommendation project visual"><span class="image-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></a><div class="project-card-body"><div class="project-meta"><span>NLP / GENAI</span><span>06</span></div><h4>Smart Job Recommender</h4><p>Job discovery and recommendation workflow using semantic understanding and LLM tooling.</p><div class="tag-row"><span>LangChain</span><span>Gemini</span><span>NLP</span></div><a class="text-link" href="https://github.com/abhinavnautiyalDS/Smart-Job-Recommendation-System-using-LangChain-Gemini" target="_blank" rel="noreferrer">View project <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></article>
+            <article class="project-card reveal" data-category="ml"><a class="project-image" href="https://github.com/abhinavnautiyalDS/Book-recommender-system" target="_blank" rel="noreferrer"><img src="book.png" alt="Book recommendation project visual"><span class="image-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></a><div class="project-card-body"><div class="project-meta"><span>RECOMMENDATION</span><span>07</span></div><h4>Kindle Book Recommendation</h4><p>Recommendation system that helps readers discover books based on preference and similarity.</p><div class="tag-row"><span>Python</span><span>Recommenders</span><span>Pandas</span></div><a class="text-link" href="https://github.com/abhinavnautiyalDS/Book-recommender-system" target="_blank" rel="noreferrer">View project <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></article>
+            <article class="project-card reveal" data-category="ml"><a class="project-image" href="https://github.com/abhinavnautiyalDS/flight_price_prediction" target="_blank" rel="noreferrer"><img src="flight.png" alt="Flight fare prediction project visual"><span class="image-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></a><div class="project-card-body"><div class="project-meta"><span>REGRESSION</span><span>08</span></div><h4>Flight Fare Prediction</h4><p>Regression pipeline to estimate flight prices from route, schedule and fare-related features.</p><div class="tag-row"><span>Regression</span><span>Feature Engineering</span><span>Python</span></div><a class="text-link" href="https://github.com/abhinavnautiyalDS/flight_price_prediction" target="_blank" rel="noreferrer">View project <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></article>
+            <article class="project-card reveal" data-category="analytics"><a class="project-image" href="https://github.com/abhinavnautiyalDS/Banking-Powerbi-Project" target="_blank" rel="noreferrer"><img src="banking.png" alt="Banking analytics project visual"><span class="image-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></a><div class="project-card-body"><div class="project-meta"><span>DATA ANALYTICS</span><span>09</span></div><h4>Banking Analytics</h4><p>Interactive banking dashboard for exploring customer, transaction and business performance metrics.</p><div class="tag-row"><span>Power BI</span><span>SQL</span><span>Data Modelling</span></div><a class="text-link" href="https://github.com/abhinavnautiyalDS/Banking-Powerbi-Project" target="_blank" rel="noreferrer">View project <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-wrap skills-section" id="skills">
+        <div class="section-topline reveal"><div><span class="section-index">04 — TOOLKIT</span><h2>Tools I build with.</h2></div><p>A practical toolkit that keeps evolving with the problems I work on.</p></div>
+        <div class="skills-layout">
+          <div class="skill-group reveal"><span class="skill-number">01</span><div><h3>AI &amp; Language Models</h3><p>LLMs · RAG · LangChain · LangGraph · Transformers · Hugging Face · MuRIL · Embeddings · FAISS · Chroma</p></div></div>
+          <div class="skill-group reveal"><span class="skill-number">02</span><div><h3>Machine Learning</h3><p>Scikit-learn · PyTorch · TensorFlow · Classification · Regression · CNNs · Model Evaluation · Distillation</p></div></div>
+          <div class="skill-group reveal"><span class="skill-number">03</span><div><h3>Engineering &amp; Cloud</h3><p>Python · FastAPI · React · Docker · Git · Linux · AWS · REST APIs · MLflow</p></div></div>
+          <div class="skill-group reveal"><span class="skill-number">04</span><div><h3>Data &amp; Analytics</h3><p>SQL · PostgreSQL · MySQL · Pandas · NumPy · Power BI · Excel · Matplotlib</p></div></div>
+        </div>
+      </section>
+
+      <section class="section-wrap education-section">
+        <div class="section-index reveal">05 — BACKGROUND</div><div class="education-card reveal"><div class="education-icon"><i class="fa-solid fa-graduation-cap"></i></div><div><h3>Bachelor of Science — Physics</h3><p>Rajdhani College · University of Delhi</p><span>2019 — 2022</span></div><a href="https://drive.google.com/file/d/19Ui72ZPPT3gkIovxVL65lTzt1zqyylMj/view?usp=sharing" target="_blank" rel="noreferrer" aria-label="View degree"><i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+      </section>
+
+      <section class="contact-section" id="contact"><div class="section-wrap contact-inner reveal"><span class="section-index">06 — CONTACT</span><h2>Have a good problem?<br><span>Let's build something.</span></h2><p>I'm interested in thoughtful teams, meaningful engineering challenges and opportunities to build useful AI products.</p><a class="button button-primary" href="mailto:abhinavnautiyal96@gmail.com">Say hello <i class="fa-solid fa-arrow-up-right-from-square"></i></a><div class="contact-links"><a href="mailto:abhinavnautiyal96@gmail.com">Email</a><a href="https://www.linkedin.com/in/abhinavnautiyalds/" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://github.com/abhinavnautiyalDS" target="_blank" rel="noreferrer">GitHub</a></div></div></section>
+    </main>
+    <footer class="footer section-wrap"><a class="brand" href="#home">AN<span>.</span></a><span>Designed &amp; built by Abhinav Nautiyal</span><a href="#home">Back to top ↑</a></footer>
+  </div>
   <script src="script.js"></script>
 </body>
 </html>
