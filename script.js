@@ -1,27 +1,33 @@
+document.documentElement.classList.add("js-motion");
+
 document.addEventListener("DOMContentLoaded", () => {
   const menuToggle = document.getElementById("menu-toggle");
   const navLinks = document.getElementById("nav-links");
 
   if (menuToggle && navLinks) {
-    menuToggle.setAttribute("aria-controls", "nav-links");
     menuToggle.addEventListener("click", () => {
       const isOpen = navLinks.classList.toggle("open");
       menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
       menuToggle.innerHTML = isOpen
         ? '<i class="fa-solid fa-xmark" aria-hidden="true"></i>'
         : '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
     });
+
     navLinks.querySelectorAll("a").forEach(link => {
       link.addEventListener("click", () => {
         navLinks.classList.remove("open");
         menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation");
         menuToggle.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
       });
     });
+
     document.addEventListener("keydown", event => {
       if (event.key === "Escape" && navLinks.classList.contains("open")) {
         navLinks.classList.remove("open");
         menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation");
         menuToggle.focus();
       }
     });
@@ -47,11 +53,9 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   filterButtons.forEach(button => {
-    button.setAttribute("aria-pressed", String(button.classList.contains("active")));
     button.addEventListener("click", () => applyFilter(button.dataset.filter || "all"));
   });
 
-  // Animate only after CSS and JavaScript are both available; content is visible without JS.
   const revealItems = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const observer = new IntersectionObserver(entries => {
