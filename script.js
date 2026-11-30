@@ -13,16 +13,12 @@ document.addEventListener("DOMContentLoaded", () => {
         ? '<i class="fa-solid fa-xmark" aria-hidden="true"></i>'
         : '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
     });
-
-    navLinks.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open navigation");
-        menuToggle.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
-      });
-    });
-
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation");
+      menuToggle.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+    }));
     document.addEventListener("keydown", event => {
       if (event.key === "Escape" && navLinks.classList.contains("open")) {
         navLinks.classList.remove("open");
@@ -38,36 +34,41 @@ document.addEventListener("DOMContentLoaded", () => {
   const count = document.getElementById("filter-count");
   const projectToggle = document.getElementById("projects-toggle");
   let projectsExpanded = false;
+  let activeFilter = null;
 
-  function applyFilter(filter = "all") {
+  function applyFilter() {
     let visible = 0;
     cards.forEach(card => {
-      const matchesFilter = filter === "all" || card.dataset.category === filter;
       const isExtra = card.classList.contains("archive-extra");
-      const show = matchesFilter && (!isExtra || projectsExpanded);
+      const show = activeFilter
+        ? card.dataset.category === activeFilter
+        : (!isExtra || projectsExpanded);
       card.hidden = !show;
       if (show) visible++;
     });
     filterButtons.forEach(button => {
-      const active = button.dataset.filter === filter;
+      const active = button.dataset.filter === activeFilter;
       button.classList.toggle("active", active);
       button.setAttribute("aria-pressed", String(active));
     });
     if (count) count.textContent = String(visible).padStart(2, "0") + (visible === 1 ? " project" : " projects");
     if (projectToggle) {
+      projectToggle.hidden = Boolean(activeFilter);
       projectToggle.setAttribute("aria-expanded", String(projectsExpanded));
       projectToggle.innerHTML = projectsExpanded ? 'Show fewer <span aria-hidden="true">−</span>' : 'Others <span aria-hidden="true">＋</span>';
     }
   }
 
-  filterButtons.forEach(button => button.addEventListener("click", () => applyFilter(button.dataset.filter || "all")));
-  if (projectToggle) {
-    projectToggle.addEventListener("click", () => {
-      projectsExpanded = !projectsExpanded;
-      const activeFilter = document.querySelector(".filter-button.active")?.dataset.filter || "all";
-      applyFilter(activeFilter);
-    });
-  }
+  filterButtons.forEach(button => button.addEventListener("click", () => {
+    activeFilter = button.dataset.filter;
+    projectsExpanded = false;
+    applyFilter();
+  }));
+  if (projectToggle) projectToggle.addEventListener("click", () => {
+    projectsExpanded = !projectsExpanded;
+    applyFilter();
+  });
+  applyFilter();
 
   const revealItems = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
