@@ -36,18 +36,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const filterButtons = [...document.querySelectorAll(".filter-button")];
   const cards = [...document.querySelectorAll(".project-card")];
   const count = document.getElementById("filter-count");
-  const projectExtras = [...document.querySelectorAll(".project-card.archive-extra")];
   const projectToggle = document.getElementById("projects-toggle");
   let projectsExpanded = false;
 
-  function applyFilter(filter) {
+  function applyFilter(filter = "all") {
     let visible = 0;
     cards.forEach(card => {
-      const matches = filter === "all" || card.dataset.category === filter;
-      const inInitialSet = !card.classList.contains("archive-extra");
-      const show = matches && (inInitialSet || projectsExpanded || filter !== "all");
+      const matchesFilter = filter === "all" || card.dataset.category === filter;
+      const isExtra = card.classList.contains("archive-extra");
+      const show = matchesFilter && (!isExtra || projectsExpanded);
       card.hidden = !show;
-      if (show) visible += 1;
+      if (show) visible++;
     });
     filterButtons.forEach(button => {
       const active = button.dataset.filter === filter;
@@ -56,30 +55,17 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     if (count) count.textContent = String(visible).padStart(2, "0") + (visible === 1 ? " project" : " projects");
     if (projectToggle) {
-      projectToggle.hidden = filter !== "all";
       projectToggle.setAttribute("aria-expanded", String(projectsExpanded));
       projectToggle.innerHTML = projectsExpanded ? 'Show fewer <span aria-hidden="true">−</span>' : 'Others <span aria-hidden="true">＋</span>';
     }
   }
 
-  filterButtons.forEach(button => {
-    button.addEventListener("click", () => applyFilter(button.dataset.filter || "all"));
-  });
+  filterButtons.forEach(button => button.addEventListener("click", () => applyFilter(button.dataset.filter || "all")));
   if (projectToggle) {
     projectToggle.addEventListener("click", () => {
       projectsExpanded = !projectsExpanded;
-      applyFilter("all");
-    });
-  }
-
-  const writingToggle = document.getElementById("writing-toggle");
-  const writingExtras = [...document.querySelectorAll(".writing-extra")];
-  if (writingToggle) {
-    writingToggle.addEventListener("click", () => {
-      const expanded = writingToggle.getAttribute("aria-expanded") !== "true";
-      writingExtras.forEach(card => { card.hidden = !expanded; });
-      writingToggle.setAttribute("aria-expanded", String(expanded));
-      writingToggle.innerHTML = expanded ? 'Show fewer <span aria-hidden="true">−</span>' : 'Others <span aria-hidden="true">＋</span>';
+      const activeFilter = document.querySelector(".filter-button.active")?.dataset.filter || "all";
+      applyFilter(activeFilter);
     });
   }
 
