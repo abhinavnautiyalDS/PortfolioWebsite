@@ -353,3 +353,32 @@ h1 span{color:var(--bronze-light)}
 @media (prefers-reduced-motion: reduce) {
   .featured-links .live-product-link, .featured-links .live-product-link::before { animation: none; }
 }
+
+
+/* Content-led portfolio additions — preserve the existing visual system */
+.experience-bullets{margin:10px 0 14px;padding-left:17px;color:#a5ada6;font-size:12px;line-height:1.85;max-width:760px}
+.experience-bullets li{padding-left:3px;margin:3px 0}
+.project-details{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+.project-details summary{display:flex;align-items:center;justify-content:space-between;gap:15px;cursor:pointer;list-style:none;color:#c8b19b;font:9px var(--mono);letter-spacing:.7px;text-transform:uppercase}
+.project-details summary::-webkit-details-marker{display:none}
+.project-details summary span{font-size:15px;color:var(--bronze-light);transition:transform .2s}
+.project-details[open] summary span{transform:rotate(45deg)}
+.project-detail-content{padding-top:13px}
+.project-detail-content p{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;color:#9da79f;font-size:10px;line-height:1.75;margin:10px 0}
+.project-detail-content p strong{font:8px var(--mono);letter-spacing:.7px;color:var(--bronze-light);text-transform:uppercase}
+.repository-link{color:#e0b28f!important}
+.repository-link:hover{color:#f0c39f!important}
+.repository-pending{font:9px var(--mono);color:#778078;border:1px dashed rgba(185,130,89,.25);padding:5px 0;cursor:not-allowed}
+.recognition-section{padding-top:12px;padding-bottom:clamp(65px,8vw,100px)}
+.recognition-section>.section-index{display:block;margin-bottom:18px}
+.recognition-card{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:25px 28px;border:1px solid var(--line);background:#141a1a}
+.recognition-card h3{font-size:22px;letter-spacing:-.04em;margin:12px 0 6px}
+.recognition-card p{font-size:11px;line-height:1.8;color:#a8b0a9;max-width:690px;margin:0}
+.recognition-mark{font:700 32px var(--display);letter-spacing:-.08em;color:rgba(202,157,119,.55)}
+@media(max-width:600px){
+  .experience-bullets{font-size:11px}
+  .project-detail-content p{grid-template-columns:1fr;gap:3px}
+  .recognition-card{padding:20px;align-items:flex-start}
+  .recognition-mark{font-size:25px}
+  .featured-links{gap:14px}
+}
