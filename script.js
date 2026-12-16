@@ -3,20 +3,32 @@ document.documentElement.classList.add("js-motion");
 document.addEventListener("DOMContentLoaded", () => {
   const ambientAudio = document.getElementById("ambient-audio");
   if (ambientAudio) {
-    ambientAudio.volume = 0.035;
+    ambientAudio.volume = 0.02;
     ambientAudio.loop = true;
+    ambientAudio.playsInline = true;
+
+    let audioStarted = false;
     const startAmbientAudio = () => {
-      ambientAudio.play().then(() => {
-        ["pointerdown", "keydown", "touchstart"].forEach(type =>
-          document.removeEventListener(type, startAmbientAudio)
-        );
-      }).catch(() => {
-        // Browsers may block audible autoplay until the visitor interacts.
-      });
+      if (audioStarted) return;
+      // Call play() directly inside the user gesture for iOS Safari and mobile Chrome.
+      const playAttempt = ambientAudio.play();
+      if (playAttempt && typeof playAttempt.then === "function") {
+        playAttempt.then(() => {
+          audioStarted = true;
+          ["pointerdown", "touchstart", "touchend", "click", "keydown"].forEach(type =>
+            document.removeEventListener(type, startAmbientAudio, true)
+          );
+        }).catch(() => {
+          // Keep listeners active: mobile browsers may require another user gesture.
+        });
+      }
     };
+
+    // Attempt autoplay, then retry on the first genuine interaction.
+    ambientAudio.load();
     startAmbientAudio();
-    ["pointerdown", "keydown", "touchstart"].forEach(type =>
-      document.addEventListener(type, startAmbientAudio, { once: true, passive: true })
+    ["pointerdown", "touchstart", "touchend", "click", "keydown"].forEach(type =>
+      document.addEventListener(type, startAmbientAudio, { capture: true, passive: true })
     );
   }
   const menuToggle = document.getElementById("menu-toggle");
