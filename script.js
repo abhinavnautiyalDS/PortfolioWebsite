@@ -1,6 +1,24 @@
 document.documentElement.classList.add("js-motion");
 
 document.addEventListener("DOMContentLoaded", () => {
+  const ambientAudio = document.getElementById("ambient-audio");
+  if (ambientAudio) {
+    ambientAudio.volume = 0.035;
+    ambientAudio.loop = true;
+    const startAmbientAudio = () => {
+      ambientAudio.play().then(() => {
+        ["pointerdown", "keydown", "touchstart"].forEach(type =>
+          document.removeEventListener(type, startAmbientAudio)
+        );
+      }).catch(() => {
+        // Browsers may block audible autoplay until the visitor interacts.
+      });
+    };
+    startAmbientAudio();
+    ["pointerdown", "keydown", "touchstart"].forEach(type =>
+      document.addEventListener(type, startAmbientAudio, { once: true, passive: true })
+    );
+  }
   const menuToggle = document.getElementById("menu-toggle");
   const navLinks = document.getElementById("nav-links");
 
