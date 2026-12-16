@@ -3,7 +3,7 @@ document.documentElement.classList.add("js-motion");
 document.addEventListener("DOMContentLoaded", () => {
   const ambientAudio = document.getElementById("ambient-audio");
   if (ambientAudio) {
-    ambientAudio.volume = 0.02;
+    ambientAudio.volume = 0.015;
     ambientAudio.loop = true;
     ambientAudio.playsInline = true;
 
