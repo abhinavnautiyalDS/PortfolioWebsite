@@ -8,7 +8,6 @@ document.addEventListener("DOMContentLoaded", () => {
     ambientAudio.muted = false;
     ambientAudio.playsInline = true;
 
-    // Keep the native player available as a reliable manual-play fallback.
     ambientAudio.addEventListener("loadedmetadata", () => {
       ambientAudio.volume = 0.01;
     });
@@ -16,12 +15,11 @@ document.addEventListener("DOMContentLoaded", () => {
       ambientAudio.volume = 0.01;
     });
 
-    // Attempt autoplay; browsers that block it can still be started with the
-    // visible native Play control.
+    // Attempt low-volume background autoplay. Browser autoplay policies may block it.
     const autoplayAttempt = ambientAudio.play();
     if (autoplayAttempt && typeof autoplayAttempt.catch === "function") {
       autoplayAttempt.catch(() => {
-        // Expected on browsers that require a user gesture.
+        // Autoplay may be blocked by browser policy; no playback can be forced.
       });
     }
   }
