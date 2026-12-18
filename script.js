@@ -40,11 +40,6 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
-    ["pointerdown", "touchstart", "click", "keydown"].forEach(type => {
-      document.addEventListener(type, () => {
-        if (ambientAudio.paused) tryPlayAmbient();
-      }, { capture: true, passive: true, once: true });
-    });
     ambientAudio.addEventListener("play", () => updateSoundButton(true));
     ambientAudio.addEventListener("pause", () => updateSoundButton(false));
   }
