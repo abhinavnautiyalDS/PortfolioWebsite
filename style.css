@@ -383,8 +383,22 @@ h1 span{color:var(--bronze-light)}
   .featured-links{gap:14px}
 }
 
-/* Mobile-friendly explicit background audio control */
-.sound-toggle{display:none;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:1000;align-items:center;gap:8px;padding:11px 15px;border:1px solid rgba(224,178,143,.72);border-radius:999px;background:rgba(15,19,19,.94);color:#f0c39f;font:10px var(--mono);letter-spacing:.5px;text-transform:uppercase;box-shadow:0 5px 24px rgba(0,0,0,.38);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);cursor:pointer}
-.sound-toggle span{font-size:15px;line-height:1}
-.sound-toggle.is-playing{border-color:rgba(224,178,143,.42);color:#c6c9c3}
-.sound-toggle{display:inline-flex}
+
+/* Always-visible native audio player: reliable manual playback on desktop and mobile */
+.ambient-player{
+  position:fixed;
+  right:16px;
+  bottom:16px;
+  z-index:1000;
+  width:min(320px,calc(100vw - 32px));
+  height:40px;
+  opacity:.92;
+  color-scheme:dark;
+}
+@media(max-width:600px){
+  .ambient-player{
+    right:10px;
+    bottom:calc(10px + env(safe-area-inset-bottom));
+    width:min(300px,calc(100vw - 20px));
+  }
+}
