@@ -2,34 +2,51 @@ document.documentElement.classList.add("js-motion");
 
 document.addEventListener("DOMContentLoaded", () => {
   const ambientAudio = document.getElementById("ambient-audio");
+  const soundToggle = document.getElementById("sound-toggle");
   if (ambientAudio) {
     ambientAudio.volume = 0.01;
     ambientAudio.loop = true;
     ambientAudio.playsInline = true;
 
-    let audioStarted = false;
-    const startAmbientAudio = () => {
-      if (audioStarted) return;
-      // Call play() directly inside the user gesture for iOS Safari and mobile Chrome.
-      const playAttempt = ambientAudio.play();
-      if (playAttempt && typeof playAttempt.then === "function") {
-        playAttempt.then(() => {
-          audioStarted = true;
-          ["pointerdown", "touchstart", "touchend", "click", "keydown"].forEach(type =>
-            document.removeEventListener(type, startAmbientAudio, true)
-          );
-        }).catch(() => {
-          // Keep listeners active: mobile browsers may require another user gesture.
-        });
+    const updateSoundButton = (isPlaying) => {
+      if (!soundToggle) return;
+      soundToggle.setAttribute("aria-pressed", String(isPlaying));
+      soundToggle.setAttribute("aria-label", isPlaying ? "Turn background sound off" : "Turn background sound on");
+      soundToggle.innerHTML = isPlaying
+        ? '<span aria-hidden="true">♫</span> Sound off'
+        : '<span aria-hidden="true">♫</span> Sound on';
+      soundToggle.classList.toggle("is-playing", isPlaying);
+    };
+
+    const tryPlayAmbient = () => {
+      const attempt = ambientAudio.play();
+      if (attempt && typeof attempt.then === "function") {
+        attempt.then(() => updateSoundButton(true)).catch(() => updateSoundButton(false));
       }
     };
 
-    // Attempt autoplay, then retry on the first genuine interaction.
+    // Autoplay may be blocked on phones; the visible button provides a direct user gesture.
     ambientAudio.load();
-    startAmbientAudio();
-    ["pointerdown", "touchstart", "touchend", "click", "keydown"].forEach(type =>
-      document.addEventListener(type, startAmbientAudio, { capture: true, passive: true })
-    );
+    tryPlayAmbient();
+
+    if (soundToggle) {
+      soundToggle.addEventListener("click", () => {
+        if (ambientAudio.paused) {
+          tryPlayAmbient();
+        } else {
+          ambientAudio.pause();
+          updateSoundButton(false);
+        }
+      });
+    }
+
+    ["pointerdown", "touchstart", "click", "keydown"].forEach(type => {
+      document.addEventListener(type, () => {
+        if (ambientAudio.paused) tryPlayAmbient();
+      }, { capture: true, passive: true, once: true });
+    });
+    ambientAudio.addEventListener("play", () => updateSoundButton(true));
+    ambientAudio.addEventListener("pause", () => updateSoundButton(false));
   }
   const menuToggle = document.getElementById("menu-toggle");
   const navLinks = document.getElementById("nav-links");
