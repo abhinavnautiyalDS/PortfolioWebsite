@@ -384,21 +384,3 @@ h1 span{color:var(--bronze-light)}
 }
 
 
-/* Always-visible native audio player: reliable manual playback on desktop and mobile */
-.ambient-player{
-  position:fixed;
-  right:16px;
-  bottom:16px;
-  z-index:1000;
-  width:min(320px,calc(100vw - 32px));
-  height:40px;
-  opacity:.92;
-  color-scheme:dark;
-}
-@media(max-width:600px){
-  .ambient-player{
-    right:10px;
-    bottom:calc(10px + env(safe-area-inset-bottom));
-    width:min(300px,calc(100vw - 20px));
-  }
-}
