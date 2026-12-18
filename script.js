@@ -3,46 +3,57 @@ document.documentElement.classList.add("js-motion");
 document.addEventListener("DOMContentLoaded", () => {
   const ambientAudio = document.getElementById("ambient-audio");
   const soundToggle = document.getElementById("sound-toggle");
+
   if (ambientAudio) {
+    // Keep the requested background level at exactly 1%.
     ambientAudio.volume = 0.01;
+    ambientAudio.muted = false;
+    ambientAudio.defaultMuted = false;
     ambientAudio.loop = true;
     ambientAudio.playsInline = true;
 
-    const updateSoundButton = (isPlaying) => {
+    const updateSoundButton = (playing) => {
       if (!soundToggle) return;
-      soundToggle.setAttribute("aria-pressed", String(isPlaying));
-      soundToggle.setAttribute("aria-label", isPlaying ? "Turn background sound off" : "Turn background sound on");
-      soundToggle.innerHTML = isPlaying
+      soundToggle.setAttribute("aria-pressed", String(playing));
+      soundToggle.setAttribute("aria-label", playing ? "Pause background audio" : "Play background audio");
+      soundToggle.innerHTML = playing
         ? '<span aria-hidden="true">♫</span> Sound off'
         : '<span aria-hidden="true">♫</span> Sound on';
-      soundToggle.classList.toggle("is-playing", isPlaying);
+      soundToggle.classList.toggle("is-playing", playing);
     };
 
-    const tryPlayAmbient = () => {
-      const attempt = ambientAudio.play();
-      if (attempt && typeof attempt.then === "function") {
-        attempt.then(() => updateSoundButton(true)).catch(() => updateSoundButton(false));
+    const playAmbient = () => {
+      // This function is also called directly from the button click, satisfying
+      // browsers that require a user gesture before audible playback.
+      ambientAudio.volume = 0.01;
+      ambientAudio.muted = false;
+      const result = ambientAudio.play();
+      if (result && typeof result.then === "function") {
+        result.then(() => updateSoundButton(true)).catch(() => updateSoundButton(false));
       }
     };
 
-    // Autoplay may be blocked on phones; the visible button provides a direct user gesture.
-    ambientAudio.load();
-    tryPlayAmbient();
+    ambientAudio.addEventListener("play", () => updateSoundButton(true));
+    ambientAudio.addEventListener("pause", () => updateSoundButton(false));
+    ambientAudio.addEventListener("ended", () => {
+      if (ambientAudio.loop) playAmbient();
+    });
+    ambientAudio.addEventListener("error", () => updateSoundButton(false));
 
     if (soundToggle) {
       soundToggle.addEventListener("click", () => {
         if (ambientAudio.paused) {
-          tryPlayAmbient();
+          playAmbient();
         } else {
           ambientAudio.pause();
-          updateSoundButton(false);
         }
       });
     }
 
-    ambientAudio.addEventListener("play", () => updateSoundButton(true));
-    ambientAudio.addEventListener("pause", () => updateSoundButton(false));
+    // Try autoplay where permitted. If blocked, the visible control remains available.
+    playAmbient();
   }
+
   const menuToggle = document.getElementById("menu-toggle");
   const navLinks = document.getElementById("nav-links");
 
